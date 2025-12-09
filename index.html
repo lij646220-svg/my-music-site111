@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐下载</title>
+    <style>
+        /* 极简样式 - 仅3KB */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        
+        header {
+            padding: 30px 25px 25px;
+            text-align: center;
+            background: linear-gradient(135deg, #4a6fa5, #6b8cc6);
+            color: white;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+        
+        .cover-section {
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        
+        #albumCover {
+            width: 180px;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+        }
+        
+        .download-info {
+            text-align: center;
+            padding: 15px 20px;
+            color: #666;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .song-list {
+            padding: 10px 20px 30px;
+        }
+        
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #444;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .song-item {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 12px;
+            background: #fafafa;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            transition: all 0.2s ease;
+        }
+        
+        .song-item:hover {
+            background: #f5f7ff;
+            border-color: #d0d9ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .song-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 18px;
+            color: #555;
+            flex-shrink: 0;
+        }
+        
+        .song-details {
+            flex-grow: 1;
+            min-width: 0;
+        }
+        
+        .song-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        
+        .song-meta {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #4a6fa5, #6b8cc6);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(74, 111, 165, 0.3);
+            background: linear-gradient(135deg, #5a7fb5, #7b9cd6);
+        }
+        
+        .download-btn i {
+            margin-right: 8px;
+        }
+        
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            background: #fafafa;
+        }
+        
+        .file-size {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #e9ecef;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            margin-left: 8px;
+            color: #666;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            .container {
+                border-radius: 12px;
+            }
+            
+            header {
+                padding: 25px 20px 20px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            #albumCover {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .song-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px;
+            }
+            
+            .song-details {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .download-btn {
+                width: 100%;
+                margin-left: 0;
+                justify-content: center;
+            }
+            
+            .song-number {
+                margin-bottom: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>原创音乐下载</h1>
+            <p class="subtitle">精选四首原创作品 • 直接下载</p>
+        </header>
+        
+        <div class="cover-section">
+            <!-- 封面图片 -->
+            <img id="albumCover" 
+                 src="cover.jpg" 
+                 alt="专辑封面"
+                 loading="lazy"
+                 onerror="this.style.background='linear-gradient(135deg, #4a6fa5, #6b8cc6)'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center'; this.innerHTML='<span style=color:white;font-size:0.9rem;>专辑封面</span>';">
+        </div>
+        
+        <div class="download-info">
+            <p>点击下方下载按钮，保存歌曲到您的设备</p>
+        </div>
+        
+        <div class="song-list">
+            <div class="section-title">歌曲列表 (4首)</div>
+            
+            <!-- 歌曲A -->
+            <div class="song-item">
+                <div class="song-number">01</div>
+                <div class="song-details">
+                    <div class="song-name">A</div>
+                    <div class="song-meta">原创音乐作品</div>
+                </div>
+                <a href="song1.mp3" class="download-btn" download="A.mp3">
+                    <i>↓</i> 下载 MP3
+                </a>
+            </div>
+            
+            <!-- 歌曲B -->
+            <div class="song-item">
+                <div class="song-number">02</div>
+                <div class="song-details">
+                    <div class="song-name">B</div>
+                    <div class="song-meta">原创音乐作品</div>
+                </div>
+                <a href="song2.mp3" class="download-btn" download="B.mp3">
+                    <i>↓</i> 下载 MP3
+                </a>
+            </div>
+            
+            <!-- 歌曲C -->
+            <div class="song-item">
+                <div class="song-number">03</div>
+                <div class="song-details">
+                    <div class="song-name">C</div>
+                    <div class="song-meta">原创音乐作品</div>
+                </div>
+                <a href="song3.mp3" class="download-btn" download="C.mp3">
+                    <i>↓</i> 下载 MP3
+                </a>
+            </div>
+            
+            <!-- 歌曲D -->
+            <div class="song-item">
+                <div class="song-number">04</div>
+                <div class="song-details">
+                    <div class="song-name">D</div>
+                    <div class="song-meta">原创音乐作品</div>
+                </div>
+                <a href="song4.mp3" class="download-btn" download="D.mp3">
+                    <i>↓</i> 下载 MP3
+                </a>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 原创音乐 • 仅提供下载服务</p>
+            <p style="margin-top:5px;font-size:0.85rem;color:#aaa;">请确保您有权下载并使用这些音乐文件</p>
+        </footer>
+    </div>
+
+    <script>
+        // 极简的JavaScript - 仅添加文件大小显示（可选）
+        document.addEventListener('DOMContentLoaded', function() {
+            // 可以在这里添加文件大小获取功能（如果需要）
+            console.log('纯下载页面已加载 - 无播放功能');
+            
+            // 为下载按钮添加点击反馈
+            document.querySelectorAll('.download-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // 可选：添加下载开始提示
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i>⏳</i> 准备下载...';
+                    this.style.background = '#aaa';
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.background = '';
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
